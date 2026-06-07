@@ -1,0 +1,26 @@
+# Virtual environment
+venv/
+env/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Sensitif / Sesi
+wa_session/
+*.json
+*.csv
+.env
+
+# Ide/Editor
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Config template (jika Anda menggunakan contoh)
+# Biarkan config.py jika sudah aman (token dihapus), 
+# atau tambahkan jika ingin mengabaikan config.py asli

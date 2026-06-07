@@ -1,0 +1,48 @@
+import os
+
+# Configuration settings for Lead Generation & Outreach project
+
+# Browser configuration
+HEADLESS = False  # Set to True to run the scraper in the background without UI
+SLOW_MO = 500     # Delay in milliseconds to mimic human behavior and bypass bot checks (0 for no delay)
+TIMEOUT = 30000   # General operation timeout in milliseconds (30 seconds)
+
+# Search parameters
+DEFAULT_KEYWORD = "Restoran Pemalang"
+MAX_RESULTS = 50  # Limit of leads to inspect per run to avoid infinite scrolling/rate-limiting
+
+# CSV Output config
+OUTPUT_DIR = os.path.dirname(os.path.abspath(__file__))
+OUTPUT_FILE = os.path.join(OUTPUT_DIR, "leads_umkm.csv")
+
+# Request headers for outreach (if needed later)
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+}
+
+# Proposal Image Builder config
+TEMPLATE_IMAGE = os.path.join(OUTPUT_DIR, "template.png")
+OFFERS_DIR = os.path.join(OUTPUT_DIR, "offers")
+OUTPUT_DESIGNS_DIR = os.path.join(OUTPUT_DIR, "output_designs")
+
+# Font settings (Windows standard fonts)
+FONT_PATH = "C:\\Windows\\Fonts\\segoeuib.txt"  # Bold Segoe UI
+if not os.path.exists("C:\\Windows\\Fonts\\segoeuib.ttf"):
+    # Fallback to standard Segoe UI or Arial if not found
+    FONT_PATH = "C:\\Windows\\Fonts\\segoeui.ttf"
+    if not os.path.exists(FONT_PATH):
+        FONT_PATH = "C:\\Windows\\Fonts\\arial.ttf"
+else:
+    FONT_PATH = "C:\\Windows\\Fonts\\segoeuib.ttf"
+
+# WhatsApp Web settings
+WA_USER_DATA_DIR = os.path.join(OUTPUT_DIR, "wa_session")
+WA_DAILY_LIMIT = 25
+WA_DELAY_MIN = 60
+WA_DELAY_MAX = 120
+
+# Telegram Bot Hook settings
+TELEGRAM_BOT_TOKEN = ""  # Ganti dengan token Bot Telegram Anda
+TELEGRAM_CHAT_ID = ""      # Ganti dengan ID Chat Telegram Anda
+
+
